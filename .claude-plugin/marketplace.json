@@ -1,0 +1,12 @@
+{
+  "name": "saal-project",
+  "owner": { "name": "prochac" },
+  "plugins": [
+    {
+      "name": "saal-project",
+      "source": "./plugins/saal-project",
+      "description": "Unofficial: read, edit, preview and create Saal Designer photo-book projects (.sswpr/.sswprm) with Claude, without sending your photos to the model.",
+      "version": "0.1.0"
+    }
+  ]
+}

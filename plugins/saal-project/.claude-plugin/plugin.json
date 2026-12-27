@@ -1,0 +1,8 @@
+{
+  "name": "saal-project",
+  "version": "0.1.0",
+  "description": "Unofficial: read, edit, preview and create Saal Designer photo-book projects (.sswpr/.sswprm) with Claude, without sending your photos to the model.",
+  "author": { "name": "prochac" },
+  "license": "MIT",
+  "keywords": ["saal", "photo book", "sswprm", "skill"]
+}
