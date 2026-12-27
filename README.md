@@ -36,10 +36,9 @@ wall art, price/orderability checks. See `SKILL.md` → *Known issues*.
 **Manually** (Claude Code): copy `plugins/saal-project/skills/saal-project/`
 to `~/.claude/skills/` (all projects) or `<project>/.claude/skills/`.
 
-**claude.ai / Claude desktop**: zip the folder
-`plugins/saal-project/skills/saal-project/` (the zip must contain the
-`saal-project/` folder with `SKILL.md` inside) and upload it under
-Settings → Capabilities → Skills.
+**claude.ai / Claude desktop**: download `saal-project.zip` from the
+[latest release](https://github.com/prochac/saal-project-skill/releases/latest)
+and upload it under Settings → Capabilities → Skills.
 
 Requirements: Python 3.10+ and Pillow. For previews also `rsvg-convert`
 (librsvg) and `pdfunite` (poppler). Saal Designer itself runs on Windows and
