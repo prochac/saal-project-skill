@@ -1,6 +1,9 @@
 {
   "name": "saal-project",
-  "owner": { "name": "prochac" },
+  "owner": {
+    "name": "prochac"
+  },
+  "description": "Unofficial Claude skills for Saal Designer photo-book projects (.sswpr/.sswprm).",
   "plugins": [
     {
       "name": "saal-project",
