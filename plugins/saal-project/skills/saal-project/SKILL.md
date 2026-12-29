@@ -67,9 +67,6 @@ not cover Bash, so the mask is the real guard.
   blank-project generation (reproduces the app byte-for-byte, modulo uids).
 - `examples/build_cats.py <proj_dir> <scripts_dir>` — demo: generated cat art
   on the cover and first 4 spreads of any photo book.
-- `examples/build_diag.py <proj_dir> <scripts_dir> <source.jpg> <sRGB.icc>` —
-  diagnostic book: one picture in 10 labelled variants (A–J), for the
-  colour-tint issue below.
 - `references/configurator.md`, `references/newproject.md` — detailed specs
   with citations into the decompiled code (configurator rules, project.xml and
   SVG generation, cover/spread geometry and safe zones in §4).
@@ -171,32 +168,10 @@ Key files: `ZipSG.as` (`alternativeSignature`), `MultiProjectDesktop.as`
 
 ## Known issues
 
-- **Pink/magenta or washed-out tint on some photos** (seen in Saal Designer
-  4.7 on Windows, and in its PDF export). From a horizontal line downwards
-  the image is recoloured: R kept, G lower, B up — i.e. the Cb (blue-
-  difference) channel drifts. Deterministic per image (same pictures break
-  every time; transfer damage ruled out by SHA-256). Each break starts at a
-  sharp colour edge.
-  - The app never displays the original file: `FileManager.as` (~l.1960-2040)
-    makes a preview with its bundled ImageMagick
-    (`convert -define jpeg:size=WxH in -thumbnail WxH> -black-point-compensation
-    -intent relative -profile assets/sRGB.icc -quality 85 out`, max 1800 px,
-    250 px thumbnail), cached under the app storage folder `thumbnails/`, and
-    loads that with AIR's decoder.
-  - Lead (unconfirmed): in a Linux reproduction of that command, the previews
-    of 2 of 3 broken images have a 16-bit code in the chroma AC Huffman table,
-    no good image has one. Suspect AIR's decoder (or the Windows `convert.exe`).
-  - Next steps (best done on Windows, where the app runs):
-    1. Look at the cached previews (`%APPDATA%\SaalDesigner\Local Store\
-       thumbnails\*\<imageID>.jpg`) of a broken and a good image: already
-       tinted (ImageMagick) or fine (AIR display)? **Only open previews of
-       images you generated; the folder also holds the user's photos.**
-    2. Run the app's own `convert.exe` (in its install folder `native\windows\`)
-       with the command above on the originals and compare.
-    3. Open the diagnostic book (examples/build_diag.py) and note which of
-       A–J are tinted.
-    4. Workaround to try: pre-shrink images to ≤ 1800 px, or re-encode until
-       the app-style preview has no 16-bit chroma codes.
+- Importing a project does not update images the app already has: an image
+  whose ID (file name) is already in `projects/images/` is skipped
+  (`MultiProjectImporter.as`). Changed pixels need a new ID; `saal_page.py`
+  does this by naming files by content MD5.
 
 ## On Windows
 
@@ -234,6 +209,4 @@ Add dated entries when something is confirmed or disproved on a real file.
 - 2026-12-28: the app's "Export PDF" is a preview, not print data, and has no
   DRM: pages rendered to JPEG at half print DPI, optional watermark
   (Settings.showWatermark, default text "Náhled"), joined by the bundled
-  ImageMagick, written straight to the target path. Export to a local disk,
-  then copy (an unplugged USB stick gave a broken file).
-- 2026-12-28: colour-tint issue found, see Known issues (open).
+  ImageMagick, written straight to the target path.
